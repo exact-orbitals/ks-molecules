@@ -1,0 +1,178 @@
+version: "v0.4"
+
+project:
+  name: "Every Strictly Bound Molecule Has a Kohn–Sham Potential"
+  description: >-
+    Kohn–Sham theory replaces the interacting electrons of a molecule with noninteracting electrons
+    that have the same density. The replacement is exact only if some potential gives them this
+    density. The main theorem says that every molecule below its ionization threshold has such a
+    potential. The nuclei are finitely many fixed points with any positive charges, the electrons
+    have spin and repel one another with the full Coulomb interaction, and the ground-state energy
+    of the N electrons is below that of N - 1. The density of every ground state, pure or mixed, is
+    then continuous and positive at every point, and some potential has a ground state of N
+    noninteracting electrons, in general mixed, with this density and finite kinetic energy. This
+    potential is smooth off the nuclei, it differs from the attraction of the nuclei by a locally
+    bounded function, and among the locally integrable potentials whose energy form is bounded below
+    and closable it is the only one with such a ground state, up to a constant.
+
+
+    Three compared theorems are about the ground states themselves. Below the ionization threshold
+    a ground state exists, the ground states span a space of finite dimension, and all of them decay
+    exponentially at one rate. These facts are known, and the project proves them again from
+    Mathlib. The fourth compared theorem is the main theorem.
+  authors:
+    - "Victor Amin"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Victor Amin"
+
+classification:
+  arxiv: [math-ph, math.AP]
+  msc2020: [81V55, 81V74, 81Q10, 35J10, 35R30, 35B05, 35B40, 68V20]
+
+sources:
+  - title: "Every Strictly Bound Molecule Has a Kohn–Sham Potential"
+    authors: ["Victor Amin"]
+    location: "proofs/"
+    license: "Apache-2.0"
+    type: original-proof
+    relationship: other
+    note: >-
+      The written proof in this repository. The literature search in PRIORITY.md found no earlier
+      proof that the ground-state density of every strictly bound molecule is positive at every point,
+      and no earlier proof that every such density has a Kohn–Sham potential.
+  - title: "Self-Consistent Equations Including Exchange and Correlation Effects"
+    authors: ["W. Kohn", "L. J. Sham"]
+    id: "https://doi.org/10.1103/PhysRev.140.A1133"
+    type: paper
+    relationship: background
+    note: "The Kohn–Sham construction. It assumes that the potential exists."
+  - title: "Density functionals for Coulomb systems"
+    authors: ["E. H. Lieb"]
+    id: "https://doi.org/10.1002/qua.560240302"
+    type: paper
+    relationship: background
+    note: "The theory of densities and their potentials for finitely many electrons. Which densities have a potential is left open."
+  - title: "Positivity of the spherically averaged atomic one-electron density"
+    authors: ["Søren Fournais", "Maria Hoffmann-Ostenhof", "Thomas Hoffmann-Ostenhof", "Thomas Østergaard Sørensen"]
+    id: "https://doi.org/10.1007/s00209-007-0215-3"
+    type: paper
+    relationship: background
+    note: "For the ground state of an atom, the average of the density over each sphere about the nucleus is positive. Here the density itself is positive at every point, for every strictly bound molecule."
+  - title: "Variational and geometric time-dependent density-functional theory of electronic systems"
+    authors: ["Éric Cancès", "Théo Duez", "Jari van Gog", "Asbjørn Bækgaard Lauritsen", "Mathieu Lewin", "Jakob Oldenburg", "Julien Toulouse"]
+    id: "https://arxiv.org/abs/2611.21431"
+    type: paper
+    relationship: background
+    note: "States on page 19, as a conjecture not known to be true or false, that the ground-state density of a neutral molecule is positive everywhere. Its example of a density with zeros has an interaction that is not repulsive."
+  - title: "A Coulomb ground-state density without Kohn–Sham ensemble representation"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/tree/main/preprints/A-Coulomb-Ground-State-Density-without-Kohn-Sham-Ensemble-Representation-September-25-2026"
+    type: paper
+    relationship: background
+    note: "The density of one molecule with three electrons that has no Kohn–Sham potential in L^{3/2} + L^∞. The class of potentials here is larger."
+  - title: "A Kohn–Sham Hamiltonian for the OpenAI three-electron density: a note on representability beyond L^{3/2} + L^∞"
+    authors: ["Cody Haycraft"]
+    id: "https://doi.org/10.2139/ssrn.7607180"
+    type: paper
+    relationship: background
+    note: "A Kohn–Sham operator in a larger class for that one density."
+  - title: "Quantitative Hohenberg–Kohn inversion for three-dimensional Coulomb systems: an essential-spectrum theory of pure-state v-representability"
+    authors: ["FormalChem Collaboration", "Keqin Hu"]
+    id: "https://aixiv.online/abs/2612.09705"
+    type: paper
+    relationship: background
+    note: "Every density on a torus with a positive minimum and enough derivatives has a potential. In the whole space the densities are described for one electron and for two electrons that do not interact, and for more electrons only inside a bounded domain where the density is assumed to be positive."
+  - title: "Building Kohn–Sham Potentials for Ground and Excited States"
+    authors: ["Louis Garrigue"]
+    id: "https://doi.org/10.1007/s00205-022-01804-1"
+    type: paper
+    relationship: background
+    note: "Potentials whose densities approximate a given density in three dimensions."
+  - title: "The Electron Density is Smooth Away from the Nuclei"
+    authors: ["Søren Fournais", "Maria Hoffmann-Ostenhof", "Thomas Hoffmann-Ostenhof", "Thomas Østergaard Sørensen"]
+    id: "https://doi.org/10.1007/s002200200668"
+    type: paper
+    relationship: background
+    note: "The regularity of the density off the nuclei. The project proves what it uses by another route."
+  - title: "Pointwise bounds on eigenfunctions and wave packets in N-body quantum systems IV"
+    authors: ["P. Deift", "W. Hunziker", "B. Simon", "E. Vock"]
+    id: "https://doi.org/10.1007/BF01940758"
+    type: paper
+    relationship: background
+    note: "Exponential decay of eigenfunctions of many electrons, one of the known facts that the project proves again."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25337238"
+    relationship: independent
+    note: "By the same author: the corresponding theorems for ideal crystals. The two projects share no Lean file."
+  - id: "https://github.com/FormalChem/FormalChem-PDE"
+    relationship: independent
+    note: "Keqin Hu. Densities of finitely many electrons on a cubic torus have a unique potential if they have a positive minimum and enough derivatives. For electrons in the whole space it bounds the difference of two potentials by the difference of their ground-state densities, in norms that depend on the two ground states. It does not prove that a ground-state density in the whole space is positive, or that such a density has a Kohn–Sham potential."
+  - id: "https://github.com/hyllios/lean_dft"
+    relationship: independent
+    note: "Marques, D'Amico, Pittalis. Density functional theory on lattices of separate points and in one continuous dimension."
+
+status:
+  scope: >-
+    All four compared theorems are proved. The nuclei are clamped, and nothing is claimed about
+    ground states at the ionization threshold, excited states, the density of one spin, potentials
+    in the Kato class or in L^{3/2} + L^∞, or approximate functionals.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - "Claude Opus 5.6 (Anthropic)"
+        - "Astra 6.3 (OpenAI)"
+        - "Sol 6.2 (OpenAI)"
+      framework: "a multi-agent discovery system developed by the author"
+      tool_setup: "The models wrote the proof and its Lean formalization, reviewed them, and compared the Lean statements with the text."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud containers and one desktop computer"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The written proof and its Lean formalization were generated entirely by AI models. The author
+    set the goal and the standard of proof, directed the work, and decided which results are claimed.
+
+fidelity:
+  divergences: >-
+    In Lean the number of electrons is n + 1, so it is at least one. The potential of the nuclei is
+    written with a plus sign, as the sum of Z/|x - R|, so the sum of the two potentials is locally
+    bounded. For some steps Lean uses another constant or another route than the text.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI models that did not write the part they reviewed"
+  notes: >-
+    AI models compared the four statements with the text and reviewed the Lean source. There has
+    been no peer review.
+
+alignment:
+  namespace: "MolecularGround"
+  statements:
+    - source: "STATEMENT.md, statement 1, existence"
+      lean: "MolecularGround.exists_ground_state"
+      module: "MolecularGround.MainTheorems"
+      status: "proved"
+    - source: "STATEMENT.md, statement 2, finite dimension"
+      lean: "MolecularGround.ground_states_finite"
+      module: "MolecularGround.MainTheorems"
+      status: "proved"
+    - source: "STATEMENT.md, statement 3, exponential decay"
+      lean: "MolecularGround.ground_states_decay"
+      module: "MolecularGround.MainTheorems"
+      status: "proved"
+    - source: "STATEMENT.md, statement 4, representation of the density"
+      lean: "MolecularGround.ground_density_representation"
+      module: "MolecularGround.MainTheorems"
+      status: "proved"
+
+acknowledgements: "Lean 4 and Mathlib."

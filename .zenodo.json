@@ -1,0 +1,25 @@
+{
+  "title": "Every Strictly Bound Molecule Has a Kohn–Sham Potential",
+  "upload_type": "software",
+  "version": "1.0",
+  "description": "<p>Kohn–Sham theory replaces the interacting electrons of a molecule with noninteracting electrons that have the same density. The replacement is exact only if some potential gives them this density. We prove that every molecule below its ionization threshold has such a potential. The nuclei are finitely many fixed points with any positive charges, the electrons have spin and repel one another with the full Coulomb interaction, and the ground-state energy of the N electrons is below that of N - 1. The density of every ground state, pure or mixed, is then continuous and positive at every point, and some potential has a ground state of N noninteracting electrons, in general mixed, with this density and finite kinetic energy. This potential is smooth off the nuclei, it differs from the attraction of the nuclei by a locally bounded function, and among the locally integrable potentials whose energy form is bounded below and closable it is the only one with such a ground state, up to a constant.</p><p>The main part of the proof shows that the density has no zero. At a zero of the density a ground state would vanish. Its electrons can be removed one after the other, and the others keep the zero, until one electron is left in the field of the nuclei. There the zero passes to all energy levels at once, which is impossible. The whole proof is checked in Lean.</p>",
+  "creators": [
+    {
+      "name": "Amin, Victor",
+      "orcid": "0000-0002-1117-4108"
+    }
+  ],
+  "keywords": [
+    "density functional theory",
+    "Kohn–Sham",
+    "v-representability",
+    "Hohenberg–Kohn",
+    "molecules",
+    "Schrödinger operators",
+    "mathematical physics",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "notes": "License: Apache-2.0 for the whole repository."
+}
