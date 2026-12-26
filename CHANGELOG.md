@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.1
+
+Documentation-only release: add the Zenodo DOI badge to the README and integrate the relation to prior work into the opening of the written proof. The mathematical statements and Lean project are unchanged.
+
 ## v1.0
 
 The first release. Four statements about molecules below their ionization threshold, with a written proof and a Lean proof of each:

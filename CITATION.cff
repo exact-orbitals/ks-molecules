@@ -3,7 +3,7 @@ message: "If you use these results, please cite the release you used by its Zeno
 title: "Every Strictly Bound Molecule Has a Kohn–Sham Potential"
 type: software
 license: Apache-2.0
-version: "1.0"
+version: "1.0.1"
 date-released: "2026-12-26"
 authors:
   - given-names: Victor

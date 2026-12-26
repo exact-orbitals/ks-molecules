@@ -1,6 +1,8 @@
 # Every Strictly Bound Molecule Has a Kohn–Sham Potential
 
-[Statement](STATEMENT.md) · [Scope and Lean theorems](SCOPE.md) · [Written proof](proofs/README.md) · [Challenge.lean](lean/Challenge.lean) · [Build](lean/README.md) · [Prior work](PRIORITY.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25658345.svg)](https://doi.org/10.5281/zenodo.25658345)
+
+[Statement](STATEMENT.md) · [Scope and Lean theorems](SCOPE.md) · [Written proof](proofs/README.md) · [Challenge.lean](lean/Challenge.lean) · [Build](lean/README.md) · [Relation to prior work](proofs/README.md#relation-to-prior-work)
 
 Kohn–Sham theory replaces the interacting electrons of a molecule with noninteracting electrons that have the same density. The replacement is exact only if some potential gives them this density. We prove that every molecule below its ionization threshold has such a potential. The nuclei are finitely many fixed points with any positive charges, the electrons have spin and repel one another with the full Coulomb interaction, and the ground-state energy of the $`N`$ electrons is below that of $`N-1`$. The density of every ground state, pure or mixed, is then continuous and positive at every point, and some potential has a ground state of $`N`$ noninteracting electrons, in general mixed, with this density and finite kinetic energy. This potential is smooth off the nuclei, it differs from the attraction of the nuclei by a locally bounded function, and among the locally integrable potentials whose energy form is bounded below and closable it is the only one with such a ground state, up to a constant. The whole proof is checked in Lean.
 
@@ -42,9 +44,8 @@ The written proof and its Lean formalization were generated entirely by AI model
 | --- | --- |
 | [STATEMENT.md](STATEMENT.md) | The setting and the four statements |
 | [SCOPE.md](SCOPE.md) | Each claim, its Lean theorem, and what is not claimed |
-| [proofs/](proofs/README.md) | The written proof, one page for each part |
+| [proofs/](proofs/README.md) | The written proof, opening with its relation to prior work; one page for each part |
 | [lean/](lean/README.md) | The Lean project, with build steps |
-| [PRIORITY.md](PRIORITY.md) | The closest earlier results |
 | [CHANGELOG.md](CHANGELOG.md) | What each release adds, changes, or withdraws |
 
 Questions, comments, and critical feedback are welcome: [victor.amin@ncis.org](mailto:victor.amin@ncis.org). To report an error, please open an issue with the error-report form. Corrections appear in new releases, each archived on Zenodo with its own DOI.
