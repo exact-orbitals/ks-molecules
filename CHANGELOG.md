@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.0
+
+Extends the original molecular Kohn–Sham representability theorem to prescribed positive mean electron numbers, while retaining all four fixed-integer results.
+
+- Attainment and stationary Kohn–Sham representation for every positive mean up to neutrality.
+- The same results above neutrality when a strictly bound integer count exists at or above the mean.
+- On the integer energy plateau, a criterion for attainment by a threshold ground state; no representation at threshold is asserted.
+- For selected stretched equilateral H₃ ground-state mixtures, exclusion of the Lieb, global Kato, and absolute infinitesimally form-bounded potential classes.
+- Five additional Lean theorem targets, for nine in total, all accepted by the independent clean-source Paranoid Comparator.
+
+See [STATEMENT.md](STATEMENT.md) and [SCOPE.md](SCOPE.md#fractional-mean-statements).
+
 ## v1.0.1
 
 Documentation-only release: add the Zenodo DOI badge to the README and integrate the relation to prior work into the opening of the written proof. The mathematical statements and Lean project are unchanged.

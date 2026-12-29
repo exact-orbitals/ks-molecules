@@ -19,17 +19,6 @@ namespace MolecularGround
 
 variable {n : ℕ}
 
-/-- The position of electron `j` as a linear map. -/
-def posL (j : Fin n) : Config n →L[ℝ] R3 :=
-  LinearMap.toContinuousLinearMap
-    { toFun := fun x => pos x j
-      map_add' := fun _ _ => by ext; simp [pos]
-      map_smul' := fun _ _ => by ext; simp [pos] }
-
-@[simp] lemma posL_apply (j : Fin n) (x : Config n) : posL j x = pos x j := rfl
-
-lemma continuous_pos (j : Fin n) : Continuous fun x : Config n => pos x j := (posL j).continuous
-
 lemma isRelative_posL (j : Fin n) : IsRelative (posL j) fun a => (j, a) := by
   intro a
   ext b

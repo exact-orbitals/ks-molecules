@@ -1,7 +1,7 @@
 version: "v0.4"
 
 project:
-  name: "Every Strictly Bound Molecule Has a Kohn–Sham Potential"
+  name: "Kohn–Sham Potentials for Molecules with Integer and Fractional Electron Numbers"
   description: >-
     Kohn–Sham theory replaces the interacting electrons of a molecule with noninteracting electrons
     that have the same density. The replacement is exact only if some potential gives them this
@@ -19,7 +19,17 @@ project:
     Three compared theorems are about the ground states themselves. Below the ionization threshold
     a ground state exists, the ground states span a space of finite dimension, and all of them decay
     exponentially at one rate. These facts are known, and the project proves them again from
-    Mathlib. The fourth compared theorem is the main theorem.
+    Mathlib. The fourth compared theorem gives the fixed-integer representation.
+
+    Five real-mean theorems cover attainment and representation at positive means up to total nuclear charge and under the broader strict-count hypothesis,
+    stationary scalar representation of every supplied minimizing spin-summed density,
+    and exclusion of three potential classes for ground one-body density-matrix
+    representation of the prescribed equilateral trimer mixtures.
+    When no strict count exists at or above the mean, the plateau theorem identifies the
+    infimum and characterizes attainment by threshold ground states; it does not assert
+    density representation at threshold. One Mathlib-only Challenge and one Comparator
+    configuration specify all nine theorems. The Comparator solution module is Solution; the alignment
+    modules below identify the files declaring those theorems.
   authors:
     - "Victor Amin"
   license: "Apache-2.0"
@@ -38,15 +48,33 @@ sources:
     type: original-proof
     relationship: other
     note: >-
-      The written proof in this repository. The literature search in PRIORITY.md found no earlier
-      proof that the ground-state density of every strictly bound molecule is positive at every point,
-      and no earlier proof that every such density has a Kohn–Sham potential.
+      The written proof of the four fixed-integer statements in this repository.
+  - title: "Kohn–Sham potentials at prescribed mean electron number"
+    authors: ["Victor Amin"]
+    location: "proofs/fractional-mean.md"
+    license: "Apache-2.0"
+    type: original-proof
+    relationship: other
+    note: >-
+      The five real-mean statements and their supporting proofs.
   - title: "Self-Consistent Equations Including Exchange and Correlation Effects"
     authors: ["W. Kohn", "L. J. Sham"]
     id: "https://doi.org/10.1103/PhysRev.140.A1133"
     type: paper
     relationship: background
     note: "The Kohn–Sham construction. It assumes that the potential exists."
+  - title: "Density-Functional Theory for Fractional Particle Number: Derivative Discontinuities of the Energy"
+    authors: ["J. P. Perdew", "R. G. Parr", "M. Levy", "J. L. Balduz, Jr."]
+    id: "https://doi.org/10.1103/PhysRevLett.49.1691"
+    type: paper
+    relationship: background
+    note: "Introduces fractional electron numbers using statistical ensembles and discusses the dependence of ground energy and chemical potential on particle number."
+  - title: "v-Representability and Density Functional Theory"
+    authors: ["W. Kohn"]
+    id: "https://doi.org/10.1103/PhysRevLett.51.1596"
+    type: paper
+    relationship: background
+    note: "Local representability of nearby densities on a finite discrete lattice with a nondegenerate ground state."
   - title: "Density functionals for Coulomb systems"
     authors: ["E. H. Lieb"]
     id: "https://doi.org/10.1002/qua.560240302"
@@ -115,9 +143,15 @@ related_formalizations:
 
 status:
   scope: >-
-    All four compared theorems are proved. The nuclei are clamped, and nothing is claimed about
-    ground states at the ionization threshold, excited states, the density of one spin, potentials
-    in the Kato class or in L^{3/2} + L^∞, or approximate functionals.
+    The four fixed-integer theorems assume strict binding. The additional real-mean theorems
+    cover attainment and scalar representation at any positive mean with a strict energy
+    drop at some integer count at or above its ceiling. This includes all means up to total
+    nuclear charge. The plateau theorem concerns the infimum and threshold attainment only.
+    The trimer theorem excludes three named potential classes for ground one-body density-matrix
+    representation of the selected physical mixtures, not arbitrary fractional densities.
+    The nuclei are clamped. The integrated nine-target verification passed on 29 December 2026:
+    the independent clean-source official Paranoid Comparator ran in its built-in Linux sandbox
+    and all six kernels accepted the solution with exit code zero.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -143,7 +177,8 @@ automation:
 
 fidelity:
   divergences: >-
-    In Lean the number of electrons is n + 1, so it is at least one. The potential of the nuclei is
+    For the original fixed-number theorems Lean uses n + 1 electrons, so the count is at least one.
+    The real-mean theorems use a prescribed real N and include the vacuum sector. The potential of the nuclei is
     written with a plus sign, as the sum of Z/|x - R|, so the sum of the two potentials is locally
     bounded. For some steps Lean uses another constant or another route than the text.
 
@@ -152,8 +187,10 @@ review:
   reviewers:
     - "AI models that did not write the part they reviewed"
   notes: >-
-    AI models compared the four statements with the text and reviewed the Lean source. There has
-    been no peer review.
+    AI models compared the statement scopes with the text and reviewed the proof sources.
+    The final focused independent review of the written proof passed. The independent
+    clean-source build and official Paranoid Comparator also passed all nine targets. Research
+    manuscripts are being prepared for peer review.
 
 alignment:
   namespace: "MolecularGround"
@@ -173,6 +210,28 @@ alignment:
     - source: "STATEMENT.md, statement 4, representation of the density"
       lean: "MolecularGround.ground_density_representation"
       module: "MolecularGround.MainTheorems"
+      status: "proved"
+
+    - source: "STATEMENT.md, electron numbers specified by their mean, attainment"
+      lean: "MolecularGround.Fractional.physicalRealMeanAttainment"
+      module: "Solution"
+      status: "proved"
+    - source: "STATEMENT.md, electron numbers specified by their mean, representation"
+      lean: "MolecularGround.Fractional.physicalRealMeanRepresentation"
+      module: "Solution"
+      status: "proved"
+    - source: "STATEMENT.md, electron numbers specified by their mean, uniform trimer exclusion"
+      lean: "MolecularGround.Fractional.sharpUniformTrimerClass"
+      module: "Solution"
+      status: "proved"
+
+    - source: "STATEMENT.md, electron numbers specified by their mean, strict-count attainment and representation"
+      lean: "MolecularGround.Fractional.physicalRealMeanOfStrictCount"
+      module: "MolecularGround.Fractional.ExpandedMeanSolution"
+      status: "proved"
+    - source: "STATEMENT.md, electron numbers specified by their mean, plateau infimum and threshold attainment"
+      lean: "MolecularGround.Fractional.physicalRealMeanPlateau"
+      module: "MolecularGround.Fractional.ExpandedMeanSolution"
       status: "proved"
 
 acknowledgements: "Lean 4 and Mathlib."

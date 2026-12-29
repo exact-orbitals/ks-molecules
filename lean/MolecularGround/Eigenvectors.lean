@@ -86,26 +86,9 @@ structure IsDirectionCone {k : ℕ} (𝒞 : Set (Config k)) : Prop where
 def coneOver {k : ℕ} (K : Set (Config k)) : Set (Config k) :=
   {X | ∃ t : ℝ, 0 < t ∧ ∃ Y ∈ K, X = t • Y}
 
-/-- The positions of the electrons with the labels `e i`. -/
-def select {n k : ℕ} (e : Fin k → Fin n) (x : Config n) : Config k :=
-  WithLp.toLp 2 fun q => x (e q.1, q.2)
-
-/-- A division of `n` electrons into `m` that leave and `q` that stay. -/
-abbrev Division (n m q : ℕ) := Fin m ⊕ Fin q ≃ Fin n
-
 namespace Division
 
 variable {n m q : ℕ} (e : Division n m q)
-
-/-- The positions of the electrons that leave. -/
-def leaving (x : Config n) : Config m := select (fun i => e (Sum.inl i)) x
-
-/-- The positions of the electrons that stay. -/
-def staying (x : Config n) : Config q := select (fun i => e (Sum.inr i)) x
-
-/-- The configuration in which the electrons that leave are at `X` and the others at `y`. -/
-def join (X : Config m) (y : Config q) : Config n :=
-  WithLp.toLp 2 fun p => Sum.elim (fun i => X (i, p.2)) (fun i => y (i, p.2)) (e.symm p.1)
 
 end Division
 

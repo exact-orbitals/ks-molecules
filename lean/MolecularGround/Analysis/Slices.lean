@@ -24,39 +24,6 @@ namespace Division
 
 variable {n m q : ℕ} (e : Division n m q)
 
-lemma join_add (X X' : Config m) (y y' : Config q) :
-    e.join (X + X') (y + y') = e.join X y + e.join X' y' := by
-  ext ⟨j, a⟩
-  obtain ⟨i, rfl⟩ := e.surjective j
-  cases i <;> simp [join]
-
-lemma join_smul (r : ℝ) (X : Config m) (y : Config q) :
-    e.join (r • X) (r • y) = r • e.join X y := by
-  ext ⟨j, a⟩
-  obtain ⟨i, rfl⟩ := e.surjective j
-  cases i <;> simp [join]
-
-/-- The two parts of a configuration as a linear isometry. -/
-def joinL : WithLp 2 (Config m × Config q) ≃ₗᵢ[ℝ] Config n where
-  toFun p := e.join p.fst p.snd
-  invFun x := WithLp.toLp 2 (e.leaving x, e.staying x)
-  map_add' p p' := e.join_add _ _ _ _
-  map_smul' r p := e.join_smul _ _ _
-  left_inv p := by
-    simp only [leaving_join, staying_join]
-    rfl
-  right_inv x := e.join_leaving_staying x
-  norm_map' p := by
-    refine (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 ?_
-    rw [WithLp.prod_norm_sq_eq_of_L2]
-    change ‖e.join p.fst p.snd‖ ^ 2 = _
-    rw [e.norm_sq_eq, leaving_join, staying_join]
-
-/-- Lebesgue measure is the product of the measures of the two parts. -/
-lemma measurePreserving_join :
-    MeasurePreserving fun p : Config m × Config q => e.join p.1 p.2 :=
-  e.joinL.measurePreserving.comp (WithLp.volume_preserving_toLp (Config m) (Config q))
-
 /-- The electrons that leave moved by `z`. -/
 def shift : Config m →L[ℝ] Config n :=
   LinearMap.toContinuousLinearMap

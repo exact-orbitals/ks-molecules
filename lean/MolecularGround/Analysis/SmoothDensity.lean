@@ -34,7 +34,7 @@ lemma HasField.ae_eq [CompleteSpace F] {h' : Config n → F} (hf : HasField ξ c
       rw [← neg_inj, ← hf.weak η ⟨h1, h2⟩, ← hf'.weak η ⟨h1, h2⟩]
 
 /-- The integral of `φ(x_j) |f|²` against a wave. -/
-noncomputable def waveIntegral (j : Fin n) (φ : R3 → ℝ) (f : Config n → F) (κ : R3) (θ : ℝ) : ℝ :=
+@[expose] noncomputable def waveIntegral (j : Fin n) (φ : R3 → ℝ) (f : Config n → F) (κ : R3) (θ : ℝ) : ℝ :=
   ∫ x, wave κ θ (pos x j) * φ (pos x j) * ‖f x‖ ^ 2
 
 lemma IsTest.wave_mul (hφ : IsTest φ) (κ : R3) (θ : ℝ) : IsTest fun y => wave κ θ y * φ y :=

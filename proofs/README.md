@@ -1,14 +1,30 @@
 # The written proof
 
-These pages prove the statements of [STATEMENT.md](../STATEMENT.md). They follow the Lean proof in [`lean/`](../lean/README.md). Each page ends with a table of the Lean files that it describes.
+These pages prove the [four integer-sector statements](../STATEMENT.md#the-four-statements). They follow the Lean proof in [`lean/`](../lean/README.md). The integer proof pages end with tables of the Lean files that they describe.
+
+## The fractional-mean extension
+
+The five [fractional-mean statements](../STATEMENT.md#electron-numbers-specified-by-their-mean) have a separate proof beginning with [fractional-mean.md](fractional-mean.md). It reuses the fixed-sector estimates below. The supporting pages give the detailed derivations in the order they are needed.
+
+| Page | Content |
+| --- | --- |
+| [fractional-expanded-means.md](fractional-expanded-means.md) | Strict-count criterion, above-neutral extension and plateau attainment |
+| [fractional-attainment-inverse.md](fractional-attainment-inverse.md) | Strict binding and compactness, regularity at total density, and the real-trace inverse and uniqueness |
+| [fractional-fock.md](fractional-fock.md) | The energy and kinetic trace identities for normal Fock states, including the original competing vectors |
+| [fractional-trimer-estimates.md](fractional-trimer-estimates.md) | Physical ground selection, tagged-fiber matching, transverse zero and bridge energy |
+| [fractional-trimer.md](fractional-trimer.md) | Uniform ground-mixture exposure, positive odd carrier and the logarithmic annulus obstruction |
+| [fractional-potential-classes.md](fractional-potential-classes.md) | The global Kato and Lieb inclusions in the absolute infinitesimal class |
+
+The class obstruction is for the selected trimer mixture and ground one-body density-matrix representation. The normal stationary Fock representation at real mean is the separate existence and uniqueness result, valid under the strict-count condition. On the plateau only the energy infimum and threshold-state attainment are determined.
 
 ## Relation to prior work
 
-The following comparison places the statements of [STATEMENT.md](../STATEMENT.md) in the context of earlier work, including preprints available through December 25, 2026.
+The following comparison places the [four integer-sector statements](../STATEMENT.md#the-four-statements) in the context of earlier work, including preprints available through December 25, 2026.
 
 ### Background
 
 - W. Kohn and L. J. Sham, “Self-Consistent Equations Including Exchange and Correlation Effects” (1965), [doi:10.1103/PhysRev.140.A1133](https://doi.org/10.1103/PhysRev.140.A1133).
+- J. P. Perdew, R. G. Parr, M. Levy, and J. L. Balduz, Jr., “Density-Functional Theory for Fractional Particle Number: Derivative Discontinuities of the Energy” (1982), [doi:10.1103/PhysRevLett.49.1691](https://doi.org/10.1103/PhysRevLett.49.1691).
 - W. Kohn, “v-Representability and Density Functional Theory” (1983), [doi:10.1103/PhysRevLett.51.1596](https://doi.org/10.1103/PhysRevLett.51.1596).
 - E. H. Lieb, “Density functionals for Coulomb systems” (1983), [doi:10.1002/qua.560240302](https://doi.org/10.1002/qua.560240302).
 - S. Fournais, M. Hoffmann-Ostenhof, T. Hoffmann-Ostenhof and T. Østergaard Sørensen, “The electron density is smooth away from the nuclei” (2002), [doi:10.1007/s002200200668](https://doi.org/10.1007/s002200200668).
@@ -19,7 +35,7 @@ The following comparison places the statements of [STATEMENT.md](../STATEMENT.md
 | Source | What it proves or states | Compared with the four statements |
 | --- | --- | --- |
 | S. Fournais, M. Hoffmann-Ostenhof, T. Hoffmann-Ostenhof and T. Østergaard Sørensen, “Positivity of the spherically averaged atomic one-electron density” (2007), [doi:10.1007/s00209-007-0215-3](https://doi.org/10.1007/s00209-007-0215-3), preprint [math-ph/0608022](https://arxiv.org/abs/math-ph/0608022) | For the ground state of an atom, the average of the density over each sphere about the nucleus is positive | Statement 4 has the density itself, at every point, for every strictly bound molecule |
-| É. Cancès, T. Duez, J. van Gog, A. B. Lauritsen, M. Lewin, J. Oldenburg and J. Toulouse, “Variational and geometric time-dependent density-functional theory of electronic systems” (2026, preprint), [arXiv:2611.21431](https://arxiv.org/abs/2611.21431), p. 19 and Appendix B | The ground-state density of a neutral molecule is conjectured to be positive everywhere, and “the validity of this conjecture seems unknown at present”. A model of spin-polarized electrons with a smooth interaction that is not repulsive has a density that vanishes on a line | Statement 4 proves positivity for every molecule below its ionization threshold. By a theorem of Zhislin neutral molecules are below it; the project does not prove this theorem. The model is not a molecule |
+| É. Cancès, T. Duez, J. van Gog, A. B. Lauritsen, M. Lewin, J. Oldenburg and J. Toulouse, “Variational and geometric time-dependent density-functional theory of electronic systems” (2026, preprint), [arXiv:2611.21431](https://arxiv.org/abs/2611.21431), p. 19 and Appendix B | The ground-state density of a neutral molecule is conjectured to be positive everywhere, and “the validity of this conjecture seems unknown at present”. A model of spin-polarized electrons with a smooth interaction that is not repulsive has a density that vanishes on a line | Statement 4 proves positivity for every molecule below its ionization threshold. For neutral molecules the strict drop follows from the binding argument in [fractional-attainment-inverse.md](fractional-attainment-inverse.md#which-integer-sectors-can-appear), which proves the relevant Zhislin range $`n<Z+1`$. The model is not a molecule |
 | A. B. Lauritsen, M. Lewin and J. Oldenburg, “The inverse problem of time-dependent density functional theory on the torus” (2026, preprint), [arXiv:2609.08984](https://arxiv.org/abs/2609.08984), Section 2 | The question which densities come from a ground state was recently solved in one dimension, and “the case of higher dimensions is largely open” | Statement 4 answers it for the ground densities of strictly bound molecules |
 | OpenAI, “A Coulomb ground-state density without Kohn–Sham ensemble representation” (2026, preprint), [github.com/openai/math](https://github.com/openai/math/tree/main/preprints/A-Coulomb-Ground-State-Density-without-Kohn-Sham-Ensemble-Representation-September-25-2026), Theorem 1.1 | The ground density of one molecule with three electrons has no Kohn–Sham potential in $`L^{3/2}+L^\infty`$ | The class $`\mathcal C_2`$ is larger. With it statement 4 applies to every strictly bound molecule |
 | C. Haycraft, “A Kohn–Sham Hamiltonian for the OpenAI three-electron density: a note on representability beyond $`L^{3/2}+L^\infty`$” (2026, preprint), [doi:10.2139/ssrn.7607180](https://doi.org/10.2139/ssrn.7607180), Theorem 3.7 | A Kohn–Sham operator for that one density | One density |

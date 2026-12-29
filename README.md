@@ -1,50 +1,73 @@
-# Every Strictly Bound Molecule Has a Kohn–Sham Potential
+# Kohn–Sham Potentials for Molecules with Integer and Fractional Electron Numbers
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25658345.svg)](https://doi.org/10.5281/zenodo.25658345)
 
-[Statement](STATEMENT.md) · [Scope and Lean theorems](SCOPE.md) · [Written proof](proofs/README.md) · [Challenge.lean](lean/Challenge.lean) · [Build](lean/README.md) · [Relation to prior work](proofs/README.md#relation-to-prior-work)
+[Statements](STATEMENT.md) · [Scope and Lean theorems](SCOPE.md) · [Written proofs](proofs/README.md) · [Fractional proof](proofs/fractional-mean.md) · [Lean challenge](lean/Challenge.lean) · [Build](lean/README.md)
 
-Kohn–Sham theory replaces the interacting electrons of a molecule with noninteracting electrons that have the same density. The replacement is exact only if some potential gives them this density. We prove that every molecule below its ionization threshold has such a potential. The nuclei are finitely many fixed points with any positive charges, the electrons have spin and repel one another with the full Coulomb interaction, and the ground-state energy of the $`N`$ electrons is below that of $`N-1`$. The density of every ground state, pure or mixed, is then continuous and positive at every point, and some potential has a ground state of $`N`$ noninteracting electrons, in general mixed, with this density and finite kinetic energy. This potential is smooth off the nuclei, it differs from the attraction of the nuclei by a locally bounded function, and among the locally integrable potentials whose energy form is bounded below and closable it is the only one with such a ground state, up to a constant. The whole proof is checked in Lean.
+Kohn–Sham theory replaces the interacting electrons of a molecule with noninteracting electrons that have the same density. The replacement is exact only if some potential gives them this density. We prove existence and uniqueness of this potential for two classes of molecular ground states: every strictly bound molecule with a fixed integer number of electrons, and molecules with a prescribed positive mean electron number whenever strict binding holds at an integer count at or above the mean. This includes every positive mean up to the total nuclear charge, and extends to bound negative ions. Where there is no such strict drop, we determine the energy infimum and characterize its attainment.
 
-## Why a density might have no potential
+The second result is new in version 2.0. It does not assume that the mean is an integer or that the interacting ground state is a mixture of adjacent electron numbers. It also shows why the class of potentials in the first result cannot generally be made smaller. At large equilateral separations of H₃, adding any sufficiently small positive fraction of a particular two-electron ground state to a three-electron ground state produces a ground density whose exact Kohn–Sham potential belongs to none of three commonly used smaller classes.
 
-For one electron the density $`\rho`$ gives the potential by a formula, $`v-e=\Delta\sqrt\rho/(2\sqrt\rho)`$, where $`e`$ is the energy of the orbital. The formula divides by the density, so it fails where the density is zero. For more electrons there is no such formula, but zeros are again the danger. So the main part of the proof shows that the density of a molecule has no zero.
+## What is a fractional electron number?
 
-The class of potentials matters too. The density of one molecule with three electrons has no potential in $`L^{3/2}+L^\infty`$, the class in which the interacting problem is usually posed ([proof](https://github.com/openai/math/tree/main/preprints/A-Coulomb-Ground-State-Density-without-Kohn-Sham-Ensemble-Representation-September-25-2026)). The class here is larger. It asks only for what gives the noninteracting electrons an energy operator: the energy form on smooth functions with compact support is bounded below and closable.
+A system never contains a fraction of an electron in a number measurement. An ensemble can, however, contain states with different integer electron numbers. Its mean electron number and its density are the corresponding weighted averages. For example, mixing neutral H₃ with H₃⁺ with weights $1-t$ and $t$ gives a mean of $3-t$ electrons.
+
+The ground energy at a given mean is the infimum of the ensemble energies. It equals the lower convex envelope of the integer ground energies. Whether an ensemble attains this infimum is a separate question. Whenever some integer count at or above the mean is strictly bound, our fractional-electron theorem proves that the infimum is attained and that every occupied nonvacuum sector of a minimizing ensemble is strictly bound. This includes every positive mean up to the total nuclear charge; above neutrality the binding hypothesis matters. It does not rely on an assumption that successive integer energies are convex.
+
+## The results
+
+**Integer electron numbers.** If removal of one electron costs energy, the density of every molecular ground state, pure or mixed, is continuous and positive at every point. It is exactly the density of a noninteracting ground ensemble with the same number of electrons and finite kinetic energy. The potential is unique up to an additive constant among the locally integrable potentials whose energy form is bounded below and closable.
+
+**Fractional mean electron numbers.** Whenever some integer count at or above a positive mean is strictly bound, the interacting minimum is attained. Every minimizing ensemble occupies only finitely many number sectors, and each occupied nonempty sector is strictly bound. Every spin-summed density of a minimizing ensemble has a continuous, everywhere positive representative. It is the density of an exact noninteracting ground ensemble at the same mean. This ensemble can be realized by one stationary mixture of Slater determinants; its occupied orbitals satisfy the equations of the potential, and its kinetic energy is finite. The scalar potential is unique up to a constant in the same closable class.
+
+**The plateau.** Adding an electron at infinity cannot raise the ground-energy infimum. If there is no strict drop at or above the mean, the integer energies have reached their minimum, and the fixed-mean infimum equals it. An ensemble of the specified mean attains it exactly when an actual ground state exists at some integer count at or above the mean. Every attaining ensemble gives positive weight to some count at or above the mean that is at the ionization threshold ($E_n=E_{n-1}$) and has an actual ground state. The theorem does not assert existence or a Kohn–Sham representation for such threshold states.
+
+In the two representation results the potential is smooth away from the nuclei and differs from their Coulomb attraction by a locally bounded function. The nuclei are fixed, with positive real charges, and the electrons have spin and repel one another through the full Coulomb interaction.
+
+## Why the class of potentials matters
+
+For one electron the density $\rho$ gives the potential, up to a constant, by the formula $v-e=\Delta\sqrt\rho/(2\sqrt\rho)$. It divides by a function that becomes very small far from the molecule. The same difficulty appears, in a different form, for many electrons.
+
+The class used here asks only for what gives the noninteracting electrons an energy operator: the energy form on smooth functions with compact support must be bounded below and closable. In the first version this class allowed us to represent every strictly bound molecular ground density.
+
+The fractional result establishes a stronger limitation. At every sufficiently large equilateral separation of the three protons, there is a selected pair of actual ground states: a real, mirror-even neutral ground state with spin projection $1/2$, and an ionic singlet. For every sufficiently small positive admixture of the ion, their mixture attains the ground energy at mean $3-t$. No scalar potential in the Lieb class, the global Kato class, or the class of potentials whose absolute value is infinitesimally form-bounded relative to the kinetic energy can reproduce its density through a minimizing one-body density matrix at that mean. The existence theorem still supplies a potential in the closable class. This need for a broader class of potentials arises from a physical ground density, not from an approximate inversion or an artificially prescribed density.
+
+The theorem concerns a specified family of mixtures; it does not say that every fractional-electron density requires the larger class.
 
 ## The idea of the proof
 
-**No zeros.** Suppose the density is zero at a point $`p`$. Then a ground state vanishes when any of its electrons is at $`p`$. Far from the molecule some electrons leave in a cone of directions, and the electrons that stay are left in a bound state of their own, which still vanishes at $`p`$. This is repeated until one electron is left in the field of the nuclei. For one electron the zero passes from one energy level to all levels at once, and then to all functions, which is impossible.
+**No zeros.** If the density of a strictly bound molecule is zero at a point, the ground state vanishes when any of its electrons is at that point. Electrons can be removed in a cone of directions, with the electrons that stay retaining the zero. Repeating this reaches a contradiction for one electron.
 
-**The potential.** Among all noninteracting states with a given density one has the least kinetic energy, and this least energy is a convex function of the density. At a density without zeros this function has a tangent, and the tangent is given by a potential. The orbitals of the state with the least kinetic energy satisfy the equations of this potential, and these equations give its regularity. That the potential is unique is a form of the Hohenberg–Kohn theorem.
+**The potential.** Among noninteracting states with a given density one has the least kinetic energy. At a positive density the variation of this energy produces a potential, whose orbital equations give its regularity. At a real mean electron number, the resulting one-body state can also be realized as a single stationary determinant ensemble. The proof of the fractional result first establishes attainment and binding of the interacting ensemble, so the integer positivity theorem can be applied to its occupied nonvacuum number sectors. A strictly bound count at or above the prescribed mean guarantees a negative supporting slope in the convex envelope; when the slope has reached the plateau, an actual threshold eigenstate is instead required for attainment.
 
-The [written proof](proofs/README.md) has every step. It follows the Lean proof, and each page ends with a table of the Lean files that it describes.
+**The smaller classes.** The trimer result follows the different decay channels of the neutral and ionic states far from the nuclei. Even a small ion weight produces a family of regions in which any representing potential violates the stronger global form bounds. This is a separate conclusion from local positivity and existence.
 
-## The proof is checked in Lean
+The [written proof](proofs/README.md) contains the original integer argument and the [real-mean proof](proofs/fractional-mean.md), with supporting proofs. See [STATEMENT.md](STATEMENT.md) and [SCOPE.md](SCOPE.md) for the precise fractional statements and their formal counterparts.
 
-All four statements of [STATEMENT.md](STATEMENT.md) are proved in Lean 4 from the three standard axioms of its mathematical library, Mathlib. A reader who trusts Lean and these axioms needs to check only that the definitions and statements in Lean say what the text says. One file, [Challenge.lean](lean/Challenge.lean), holds them without the proofs, and [SCOPE.md](SCOPE.md) sets each claim beside its Lean theorem.
+## Lean formalization
 
-With [elan](https://github.com/leanprover/elan) installed, these commands check the proof:
+All nine theorem statements are proved in Lean 4 using only the three standard axioms `propext`, `Classical.choice`, and `Quot.sound`. [Challenge.lean](lean/Challenge.lean) contains their statements and definitions and imports only Mathlib. The build checks the proofs and their axiom dependencies. A reader who trusts Lean and these axioms can focus on checking that `Challenge.lean` matches the written statements. In an independent clean-source build, all nine targets passed `lake comparator --paranoid`, which checks the proofs against `Challenge.lean` using Lean's kernel and five additional verification checks.
+
+[SCOPE.md](SCOPE.md) sets each claim beside its Lean theorem and identifies the supporting lemmas. With [elan](https://github.com/leanprover/elan) installed, run from the release directory:
 
 ```sh
 cd lean
-lake exe cache get
-lake build
+lake exe cache get && lake build
 ```
 
-The build fails if a main theorem depends on any axiom beyond these three. On Linux with `bubblewrap` installed, `lake comparator` also checks that the project proves exactly the statements in `Challenge.lean`.
+See the [Lean build and verification instructions](lean/README.md) for details.
 
 ## Use of AI
 
-The written proof and its Lean formalization were generated entirely by AI models, using a multi-agent discovery system developed by the author. The author set the goal and the standard of proof, directed the work, and decided which results are claimed. AI models that did not write a part reviewed it. There has been no peer review.
+The written proof and its Lean formalization were generated entirely by AI models, using a multi-agent discovery system developed by the author. The author set the goal and the standard of proof, directed the work, and decided which results are claimed. Other AI models independently reviewed the mathematical proofs and compared the written statements with the Lean theorems. The results are being prepared for publication in research manuscripts intended for peer review.
 
 ## Contents
 
 | Path | Content |
 | --- | --- |
-| [STATEMENT.md](STATEMENT.md) | The setting and the four statements |
-| [SCOPE.md](SCOPE.md) | Each claim, its Lean theorem, and what is not claimed |
-| [proofs/](proofs/README.md) | The written proof, opening with its relation to prior work; one page for each part |
+| [STATEMENT.md](STATEMENT.md) | The setting and the integer and fractional statements |
+| [SCOPE.md](SCOPE.md) | Each claim, its Lean counterpart, and what is not claimed |
+| [proofs/](proofs/README.md) | Written proofs of the original and real-mean statements, and relation to prior work |
 | [lean/](lean/README.md) | The Lean project, with build steps |
 | [CHANGELOG.md](CHANGELOG.md) | What each release adds, changes, or withdraws |
 

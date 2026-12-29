@@ -30,14 +30,6 @@ lemma pos_smul (r : ℝ) (x : Config n) (j : Fin n) : pos (r • x) j = r • po
 
 lemma pos_zero (j : Fin n) : pos (0 : Config n) j = 0 := rfl
 
-lemma ext_pos {x y : Config n} (h : ∀ j, pos x j = pos y j) : x = y := by
-  ext ⟨j, a⟩
-  exact congrArg (fun p : R3 => p a) (h j)
-
-lemma inner_eq_sum_pos (x y : Config n) : ⟪x, y⟫_ℝ = ∑ j, ⟪pos x j, pos y j⟫_ℝ := by
-  simp only [PiLp.inner_apply, Fintype.sum_prod_type]
-  rfl
-
 lemma exists_pos_ne_zero {x : Config n} (hx : x ≠ 0) : ∃ j, pos x j ≠ 0 := by
   by_contra h
   push Not at h
@@ -90,32 +82,6 @@ namespace Division
 
 variable {m q : ℕ} (e : Division n m q)
 
-lemma pos_leaving (x : Config n) (i : Fin m) : pos (e.leaving x) i = pos x (e (Sum.inl i)) := rfl
-
-lemma pos_staying (x : Config n) (i : Fin q) : pos (e.staying x) i = pos x (e (Sum.inr i)) := rfl
-
-lemma pos_join_inl (X : Config m) (y : Config q) (i : Fin m) :
-    pos (e.join X y) (e (Sum.inl i)) = pos X i := by
-  ext a
-  simp [pos, join]
-
-lemma pos_join_inr (X : Config m) (y : Config q) (i : Fin q) :
-    pos (e.join X y) (e (Sum.inr i)) = pos y i := by
-  ext a
-  simp [pos, join]
-
-lemma leaving_join (X : Config m) (y : Config q) : e.leaving (e.join X y) = X :=
-  ext_pos fun i => by rw [pos_leaving, pos_join_inl]
-
-lemma staying_join (X : Config m) (y : Config q) : e.staying (e.join X y) = y :=
-  ext_pos fun i => by rw [pos_staying, pos_join_inr]
-
-lemma join_leaving_staying (x : Config n) : e.join (e.leaving x) (e.staying x) = x :=
-  ext_pos fun j => by
-    obtain ⟨i | i, rfl⟩ := e.surjective j
-    · rw [pos_join_inl, pos_leaving]
-    · rw [pos_join_inr, pos_staying]
-
 lemma leaving_smul (r : ℝ) (x : Config n) : e.leaving (r • x) = r • e.leaving x := rfl
 
 lemma staying_smul (r : ℝ) (x : Config n) : e.staying (r • x) = r • e.staying x := rfl
@@ -139,14 +105,6 @@ lemma continuous_join_zero : Continuous fun X : Config m => e.join X 0 := by
   rcases e.symm p.1 with i | i
   · exact (by fun_prop : Continuous fun X : Config m => X (i, p.2))
   · exact continuous_const
-
-lemma inner_eq (x y : Config n) :
-    ⟪x, y⟫_ℝ = ⟪e.leaving x, e.leaving y⟫_ℝ + ⟪e.staying x, e.staying y⟫_ℝ := by
-  rw [inner_eq_sum_pos, ← e.sum_comp, Fintype.sum_sum_type, inner_eq_sum_pos, inner_eq_sum_pos]
-  rfl
-
-lemma norm_sq_eq (x : Config n) : ‖x‖ ^ 2 = ‖e.leaving x‖ ^ 2 + ‖e.staying x‖ ^ 2 := by
-  simp only [← real_inner_self_eq_norm_sq, e.inner_eq x x]
 
 lemma norm_le_add (x : Config n) : ‖x‖ ≤ ‖e.leaving x‖ + ‖e.staying x‖ := by
   refine abs_le_of_sq_le_sq' ?_ (by positivity) |>.2

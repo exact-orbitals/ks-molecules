@@ -5,7 +5,12 @@
     "MolecularGround.exists_ground_state",
     "MolecularGround.ground_states_finite",
     "MolecularGround.ground_states_decay",
-    "MolecularGround.ground_density_representation"
+    "MolecularGround.ground_density_representation",
+    "MolecularGround.Fractional.physicalRealMeanAttainment",
+    "MolecularGround.Fractional.physicalRealMeanRepresentation",
+    "MolecularGround.Fractional.sharpUniformTrimerClass",
+    "MolecularGround.Fractional.physicalRealMeanOfStrictCount",
+    "MolecularGround.Fractional.physicalRealMeanPlateau"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

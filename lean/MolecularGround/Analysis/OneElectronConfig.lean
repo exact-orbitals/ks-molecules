@@ -51,20 +51,6 @@ lemma laplacian_reindex {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq �
       exact partialDeriv_reindex s (contDiff_partialDeriv hf (s i)) i x
     _ = _ := Equiv.sum_comp s (fun i : κ => partialDeriv i (partialDeriv i f) (T x))
 
-def oneCoord : Fin 3 ≃ Fin 1 × Fin 3 where
-  toFun i := (0,i)
-  invFun i := i.2
-  left_inv i := rfl
-  right_inv i := by rcases i with ⟨a,i⟩; exact Prod.ext (Subsingleton.elim (0 : Fin 1) a) rfl
-
-abbrev oneConfig : R3 ≃ₗᵢ[ℝ] Config 1 :=
-  LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ oneCoord
-
-lemma pos_oneConfig (x : R3) (j : Fin 1) : pos (oneConfig x) j = x := by
-  ext a
-  have hj : j = 0 := Subsingleton.elim _ _
-  simp [pos,oneConfig,oneCoord,hj,LinearIsometryEquiv.piLpCongrLeft_apply,Equiv.piCongrLeft'_apply]
-
 lemma coulombEnergy_oneConfig (mol : Molecule) (x : R3) :
     mol.coulombEnergy (oneConfig x) = -mol.potential x := by
   simp [Molecule.coulombEnergy,pos_oneConfig]
