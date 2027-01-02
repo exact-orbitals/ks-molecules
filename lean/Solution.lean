@@ -2,6 +2,7 @@ module
 
 public import MolecularGround.SevenDefinitions
 public import MolecularGround.MainTheorems
+public import MolecularGround.PositiveRegularDensityRepresentation
 public import MolecularGround.Fractional.PhysicalStationaryFockRepresentation
 public import MolecularGround.Fractional.TrimerObstruction
 public import MolecularGround.Fractional.ExpandedMeanSolution
@@ -45,6 +46,7 @@ elab "#require_standard_axioms " id:ident : command => do
 #require_standard_axioms MolecularGround.ground_states_finite
 #require_standard_axioms MolecularGround.ground_states_decay
 #require_standard_axioms MolecularGround.ground_density_representation
+#require_standard_axioms MolecularGround.positive_regular_density_representation
 #require_standard_axioms MolecularGround.Fractional.physicalRealMeanAttainment
 #require_standard_axioms MolecularGround.Fractional.physicalRealMeanRepresentation
 #require_standard_axioms MolecularGround.Fractional.sharpUniformTrimerClass

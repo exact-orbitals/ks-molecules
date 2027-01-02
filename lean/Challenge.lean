@@ -24,13 +24,11 @@ family that is not summable are zero. Every definition below that integrates or 
 carries the condition that gives the value its meaning, or it takes its value in the extended real
 numbers.
 -/
-
 open MeasureTheory Filter Topology
 open scoped ContDiff ENNReal
 
 @[expose] public noncomputable section
 namespace MolecularGround
-
 /-! ## Weak derivatives -/
 section WeakDerivatives
 variable {ι F : Type*} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -52,7 +50,6 @@ structure HasH1Gradient (f : EuclideanSpace ℝ ι → F) (g : ι → EuclideanS
   memLp_gradient : ∀ i, MemLp (g i) 2 volume
   weak : HasWeakGradient f g
 end WeakDerivatives
-
 /-! ## Potentials and their operators -/
 
 abbrev R3 := EuclideanSpace ℝ (Fin 3)
@@ -113,7 +110,6 @@ variable (𝕜) in
 def Represents (N : ℕ) (v ρ : R3 → ℝ) : Prop :=
   ∃ γ : DensityMatrix 𝕜 N, γ.IsGround v ∧ γ.HasDensity ρ ∧ ∃ T, γ.HasKineticEnergy T
 end OneBody
-
 /-! ## Electrons in the field of fixed nuclei -/
 
 structure Molecule where
@@ -172,11 +168,9 @@ def IsGroundDensity (mol : Molecule) (n : ℕ) (ρ : R3 → ℝ) : Prop :=
     (∀ k, 0 ≤ w k) ∧ HasSum w 1 ∧ (∀ k, (s k).IsGround) ∧ Integrable ρ ∧
     ∀ A, MeasurableSet A → HasSum (fun k => w k * (s k).electronsIn A) (∫ x in A, ρ x)
 end MolecularGround
-
 open Equiv
 open scoped NNReal ComplexConjugate InnerProductSpace
 namespace MolecularGround.Fractional
-
 /-! ## Real-mean one-body matrices -/
 variable {𝕜 : Type} [RCLike 𝕜]
 
@@ -219,7 +213,6 @@ end DensityMatrix
 
 def Represents (N : ℝ) (v ρ : R3 → ℝ) : Prop :=
   ∃ γ : DensityMatrix ℂ N, γ.IsGround v ∧ γ.HasDensity ρ
-
 /-! ## Normal Fock ensembles -/
 
 def sectorNormSq {n : ℕ} (ψ : Spins n → Config n → ℂ) : ℝ :=
@@ -287,7 +280,6 @@ def HasBoundSupport (Γ : FockEnsemble) (mol : Molecule) : Prop :=
   {n | Γ.blockWeight n ≠ 0}.Finite ∧
     ∀ n : ℕ, Γ.blockWeight (n + 1) ≠ 0 →
       groundEnergy mol (n + 1) < groundEnergy mol n
-
 /-! ## Stationarity and scalar representation -/
 
 def IsFormEigenvector (v : R3 → ℝ) (u : R3 → ℂ) (ε : ℝ) : Prop :=
@@ -389,7 +381,6 @@ def IsSectorFormEigenvector {n : ℕ} (v : R3 → ℝ) (s : ℝ)
       P - M = 4 * a * ∑ σ, ∫ x, (inner ℂ (ψ σ x) (t σ x)).re
 end MolecularGround.Fractional
 namespace MolecularGround
-
 /-! ## Product coordinates for normalized determinants -/
 
 def select {n k : ℕ} (e : Fin k → Fin n) (x : Config n) : Config k :=
@@ -514,7 +505,6 @@ lemma pos_oneConfig (x : R3) (j : Fin 1) : pos (oneConfig x) j = x := by
   simp [pos,oneConfig,oneCoord,hj,LinearIsometryEquiv.piLpCongrLeft_apply,Equiv.piCongrLeft'_apply]
 end MolecularGround
 namespace MolecularGround.Fractional
-
 /-! ## Slater determinants and their normal ensembles -/
 variable {n : ℕ} {𝕜 : Type} [RCLike 𝕜]
 
@@ -810,7 +800,6 @@ def NormalFockStationaryTarget (mol : Molecule) (N : ℝ) (ρ : R3 → ℝ) : Pr
             Γ.noninteractingShiftedEnergy w s ≤ Δ.noninteractingShiftedEnergy w s) →
           (∃ T : ℝ, 0 ≤ T ∧ ∃ G : Γ.Gradient, ∑ a, G.directionalMass a = ENNReal.ofReal (2 * T)) ∧
           ∃ c : ℝ, w =ᵐ[volume] fun x => v x + c
-
 /-! ## Potential classes and the equilateral trimer -/
 
 def InInfinitesimalClass (v : R3 → ℝ) : Prop :=
@@ -891,7 +880,6 @@ def UniformTrimerObstruction : Prop :=
               if n = 2 then ENNReal.ofReal t else if n = 3 then ENNReal.ofReal (1 - t) else 0) ∧
             ∀ v : R3 → ℝ, Represents (3 - t) v (fun x => (1 - t) * ρ₃ x + t * ρ₂ x) →
               ¬ InInfinitesimalClass v ∧ ¬ InGlobalKatoClass v ∧ ¬ InLiebClass v
-
 /-! ## Main propositions -/
 
 def PhysicalRealMeanAttainment : Prop :=
@@ -906,17 +894,40 @@ def PhysicalRealMeanRepresentation : Prop :=
 def SharpUniformTrimerClass : Prop :=
   UniformTrimerObstruction
 end MolecularGround.Fractional
-
 /-! ## The integer theorems -/
-
+open scoped Laplacian
 namespace MolecularGround
 
+/-- `g` is the Laplacian of `ρ` in the sense of distributions. -/
+structure IsWeakLaplacian (ρ g : R3 → ℝ) : Prop where
+  locallyIntegrable : LocallyIntegrable g volume
+  weak : ∀ η : R3 → ℝ, IsTest η → ∫ x, ρ x * Δ η x = ∫ x, g x * η x
+/-- The properties of a density of `N` electrons that the potential half uses, apart from strict
+positivity. -/
+structure IsRegularDensity (mol : Molecule) (N : ℕ) (ρ : R3 → ℝ) : Prop where
+  nonneg : ∀ x, 0 ≤ ρ x
+  integrable : Integrable ρ
+  integral : ∫ x, ρ x = N
+  locallyLipschitz : LocallyLipschitz ρ
+  sqrt_memH1 : ∃ g, HasH1Gradient (fun x => √(ρ x)) g
+  laplacian : ∃ g, IsWeakLaplacian ρ g ∧ IsLocallyBounded fun x => g x + 4 * mol.potential x * ρ x
+  smooth : ContDiffOn ℝ ∞ ρ (Set.range mol.position)ᶜ
+/-- Every everywhere-positive regular density of at least one electron has a Kohn–Sham
+potential in `𝒞₂`, with the stated cusp regularity and uniqueness up to an additive constant.
+This result is independent of the interacting ground-state and binding hypotheses. -/
+theorem positive_regular_density_representation (mol : Molecule) (N : ℕ) (hN : 1 ≤ N)
+    (ρ : R3 → ℝ) (hρ : IsRegularDensity mol N ρ) (hpos : ∀ x, 0 < ρ x) :
+    ∃ v : R3 → ℝ, InClosableClass ℂ v ∧ Represents ℂ N v ρ ∧
+      IsLocallyBounded (fun x => v x + mol.potential x) ∧
+      ContDiffOn ℝ ∞ v (Set.range mol.position)ᶜ ∧
+      ∀ v', InClosableClass ℂ v' → Represents ℂ N v' ρ →
+        ∃ c : ℝ, v' =ᵐ[volume] fun x => v x + c := by
+  sorry
 
 /-- Below the ionization threshold a molecule with `n + 1` electrons has a ground state. -/
 theorem exists_ground_state (mol : Molecule) (n : ℕ)
     (h : groundEnergy mol (n + 1) < groundEnergy mol n) : ∃ s : State mol (n + 1), s.IsGround := by
   sorry
-
 /-- Below the ionization threshold the ground states of a molecule span a space of finite dimension:
 for some `d` no `d` ground states are orthonormal. -/
 theorem ground_states_finite (mol : Molecule) (n : ℕ)
@@ -924,7 +935,6 @@ theorem ground_states_finite (mol : Molecule) (n : ℕ)
     ∃ d : ℕ, ∀ s : Fin d → State mol (n + 1), (∀ i, (s i).IsGround) →
       ¬ ∀ i j, ∑ σ, ∫ x, inner ℂ ((s i).ψ σ x) ((s j).ψ σ x) = if i = j then 1 else 0 := by
   sorry
-
 /-- Below the ionization threshold all ground states of a molecule decay exponentially, with one
 common rate. -/
 theorem ground_states_decay (mol : Molecule) (n : ℕ)
@@ -932,7 +942,6 @@ theorem ground_states_decay (mol : Molecule) (n : ℕ)
     ∃ b > 0, ∀ s : State mol (n + 1), s.IsGround →
       ∀ σ, MemLp (fun x => Real.exp (b * ‖x‖) • s.ψ σ x) 2 volume := by
   sorry
-
 /-- **Every ground density of a molecule has a Kohn–Sham potential.** Take finitely many fixed
 nuclei and `n + 1` electrons whose ground-state energy is below that of `n` electrons. Let `ρ` be
 the density of a ground state, pure or mixed. Then `ρ` has a continuous representative, positive at
@@ -950,11 +959,8 @@ theorem ground_density_representation (mol : Molecule) (n : ℕ)
       ∀ v', InClosableClass ℂ v' → Represents ℂ (n + 1) v' ρ' →
         ∃ c : ℝ, v' =ᵐ[volume] fun x => v x + c := by
   sorry
-
 end MolecularGround
-
 /-! ## Real means and the equilateral trimer -/
-
 namespace MolecularGround.Fractional
 
 theorem physicalRealMeanAttainment : PhysicalRealMeanAttainment := by
@@ -965,7 +971,6 @@ theorem physicalRealMeanRepresentation : PhysicalRealMeanRepresentation := by
 
 theorem sharpUniformTrimerClass : SharpUniformTrimerClass := by
   sorry
-
 /-- A strict energy drop at some count at or above the mean gives physical attainment
 and a stationary normal representation of every supplied minimizing density. -/
 theorem physicalRealMeanOfStrictCount (mol : Molecule) (N : ℝ)
@@ -975,7 +980,6 @@ theorem physicalRealMeanOfStrictCount (mol : Molecule) (N : ℝ)
       ∀ (Γ : FockEnsemble) (ρ : R3 → ℝ),
         Γ.IsGround mol N → Γ.HasDensity ρ → NormalFockStationaryTarget mol N ρ := by
   sorry
-
 /-- With no strict energy drop at any count at or above the mean, the integer
 energy floor determines the fixed-mean infimum and the threshold attainment criterion. -/
 theorem physicalRealMeanPlateau (mol : Molecule) (N : ℝ) (hN : 0 < N)
@@ -988,5 +992,4 @@ theorem physicalRealMeanPlateau (mol : Molecule) (N : ℝ) (hN : 0 < N)
     ∀ Γ : FockEnsemble, Γ.IsGround mol N → ∃ n : ℕ, ⌈N⌉₊ ≤ n ∧ Γ.blockWeight n ≠ 0 ∧
       groundEnergy mol n = groundEnergy mol (n - 1) ∧ ∃ r : State mol n, r.IsGround := by
   sorry
-
 end MolecularGround.Fractional

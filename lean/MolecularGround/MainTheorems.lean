@@ -3,7 +3,7 @@ module
 public import MolecularGround.Joins.Density
 public import MolecularGround.Joins.Descent
 public import MolecularGround.Joins.FormalSolutions
-public import MolecularGround.Joins.Potential
+public import MolecularGround.PositiveRegularDensityRepresentation
 public import MolecularGround.Analysis.OneElectronLevels
 public import MolecularGround.Analysis.CommonWeight
 public import MolecularGround.Proofs.Binding
@@ -13,25 +13,18 @@ public import MolecularGround.Proofs.Continuum
 public import MolecularGround.Proofs.DensityRegular
 public import MolecularGround.Proofs.EscapeExists
 public import MolecularGround.Proofs.FastContinuation
-public import MolecularGround.Proofs.FiniteRankVariations
 public import MolecularGround.Proofs.GroupFromOne
 public import MolecularGround.Proofs.IonAtInfinity
 public import MolecularGround.Proofs.KernelEstimate
 public import MolecularGround.Proofs.LocalCompactness
 public import MolecularGround.Proofs.NoZeroOnAllLevels
 public import MolecularGround.Proofs.OneJump
-public import MolecularGround.Proofs.OrbitalEquations
-public import MolecularGround.Proofs.OrbitalEquationsGiveGround
-public import MolecularGround.Proofs.PotentialRegular
-public import MolecularGround.Proofs.PotentialUnique
-public import MolecularGround.Proofs.RealMatricesSuffice
 public import MolecularGround.Proofs.ReducedInverse
 public import MolecularGround.Proofs.RootSystems
 public import MolecularGround.Proofs.SingleFromTwo
 public import MolecularGround.Proofs.SlowVariation
 public import MolecularGround.Proofs.SmallCases
 public import MolecularGround.Proofs.StayingEstimate
-public import MolecularGround.Proofs.TangentFunctional
 public import MolecularGround.Proofs.WeightedIdentity
 public import MolecularGround.Proofs.ZeroOnAllLevels
 
@@ -116,13 +109,9 @@ theorem ground_density_representation (mol : Molecule) (n : ℕ)
   obtain ⟨ρ', hae, hreg, hpos⟩ := exists_positive_representative bound groundDensityRegular
     (noZeroInSmallCases bound escape ion) (descent escape ion complete) formal none h hρ
   -- the potential
-  obtain ⟨v, hv, hrep, hvreg, huniq⟩ := exists_unique_potential
-    (orbitalEquationsExist tangentFunctional finiteRankVariations)
-    potentialRegular orbitalEquationsGiveGround potentialUnique n.succ_pos hreg hpos
-  have real := realMatricesSuffice
-  refine ⟨ρ', v, hae, hreg.locallyLipschitz.continuous, hpos, (real v).1.2 hv,
-    ((real v).2 hv _ _).2 hrep, hvreg.bounded, hvreg.smooth, fun v' hv' hrep' => ?_⟩
-  have hv'' := (real v').1.1 hv'
-  exact huniq v' hv'' (((real v').2 hv'' _ _).1 hrep')
+  obtain ⟨v, hv, hrep, hvbound, hvsmooth, huniq⟩ :=
+    positive_regular_density_representation mol (n + 1) n.succ_pos ρ' hreg hpos
+  exact ⟨ρ', v, hae, hreg.locallyLipschitz.continuous, hpos, hv, hrep,
+    hvbound, hvsmooth, huniq⟩
 
 end MolecularGround

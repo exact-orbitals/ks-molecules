@@ -19,7 +19,9 @@ project:
     Three compared theorems are about the ground states themselves. Below the ionization threshold
     a ground state exists, the ground states span a space of finite dimension, and all of them decay
     exponentially at one rate. These facts are known, and the project proves them again from
-    Mathlib. The fourth compared theorem gives the fixed-integer representation.
+    Mathlib. The fourth compared theorem gives the fixed-integer representation. A fifth integer target is
+    the potential construction for every everywhere-positive regular density of integer mass,
+    irrespective of whether it is a ground density (Theorem 2 of the integer preprint).
 
     Five real-mean theorems cover attainment and representation at positive means up to total nuclear charge and under the broader strict-count hypothesis,
     stationary scalar representation of every supplied minimizing spin-summed density,
@@ -28,7 +30,7 @@ project:
     When no strict count exists at or above the mean, the plateau theorem identifies the
     infimum and characterizes attainment by threshold ground states; it does not assert
     density representation at threshold. One Mathlib-only Challenge and one Comparator
-    configuration specify all nine theorems. The Comparator solution module is Solution; the alignment
+    configuration specify all ten theorems. The Comparator solution module is Solution; the alignment
     modules below identify the files declaring those theorems.
   authors:
     - "Victor Amin"
@@ -48,7 +50,17 @@ sources:
     type: original-proof
     relationship: other
     note: >-
-      The written proof of the four fixed-integer statements in this repository.
+      The written proofs of the four strictly bound statements and the positive regular density theorem
+      (kinetic-energy.md, orbital-equations.md, potential-regular.md, potential-unique.md).
+  - title: "Strictly bound Coulomb molecules have positive densities and Kohn–Sham potentials"
+    authors: ["Victor Amin"]
+    id: "https://hexagonmath.org/2701.01021v1"
+    license: "CC-BY-4.0"
+    type: paper
+    relationship: other
+    note: >-
+      The original preprint (v1) cites the nine-target v2.0 release. Its Theorem 2 corresponds to
+      the separate positive regular density target added in v2.1; v1 itself does not cite v2.1.
   - title: "Kohn–Sham potentials at prescribed mean electron number"
     authors: ["Victor Amin"]
     location: "proofs/fractional-mean.md"
@@ -111,6 +123,16 @@ sources:
     type: paper
     relationship: background
     note: "Every density on a torus with a positive minimum and enough derivatives has a potential. In the whole space the densities are described for one electron and for two electrons that do not interact, and for more electrons only inside a bounded domain where the density is assumed to be positive."
+  - title: "The inverse potential in Coulomb ground-state density functional theory"
+    authors: ["Jakob Oldenburg"]
+    id: "https://hexagonmath.org/2612.03834v1"
+    type: paper
+    relationship: background
+    note: >-
+      Establishes an admissible ensemble inverse for an interacting Coulomb ground density
+      precisely when it is everywhere positive, with a locally Lipschitz remainder and
+      analyticity off the nuclei. The positivity proof supplies its hypothesis; the
+      complementary orbital construction gives the spectral minimization and uniqueness.
   - title: "Building Kohn–Sham Potentials for Ground and Excited States"
     authors: ["Louis Garrigue"]
     id: "https://doi.org/10.1007/s00205-022-01804-1"
@@ -133,7 +155,7 @@ sources:
 related_formalizations:
   - id: "https://doi.org/10.5281/zenodo.25337238"
     relationship: independent
-    note: "By the same author: the corresponding theorems for ideal crystals. The two projects share no Lean file."
+    note: "Concept DOI of the corresponding ideal-crystal theorems by the same author; the two projects share no Lean file."
   - id: "https://github.com/FormalChem/FormalChem-PDE"
     relationship: independent
     note: "Keqin Hu. Densities of finitely many electrons on a cubic torus have a unique potential if they have a positive minimum and enough derivatives. For electrons in the whole space it bounds the difference of two potentials by the difference of their ground-state densities, in norms that depend on the two ground states. It does not prove that a ground-state density in the whole space is positive, or that such a density has a Kohn–Sham potential."
@@ -143,15 +165,21 @@ related_formalizations:
 
 status:
   scope: >-
-    The four fixed-integer theorems assume strict binding. The additional real-mean theorems
+    The four original fixed-integer theorems assume strict binding. The fifth is the positive
+    regular density theorem, without binding. The additional real-mean theorems
     cover attainment and scalar representation at any positive mean with a strict energy
     drop at some integer count at or above its ceiling. This includes all means up to total
     nuclear charge. The plateau theorem concerns the infimum and threshold attainment only.
     The trimer theorem excludes three named potential classes for ground one-body density-matrix
     representation of the selected physical mixtures, not arbitrary fractional densities.
-    The nuclei are clamped. The integrated nine-target verification passed on 29 December 2026:
-    the independent clean-source official Paranoid Comparator ran in its built-in Linux sandbox
-    and all six kernels accepted the solution with exit code zero.
+    The nuclei are clamped. The v2.1 native build of Challenge and Solution (21,593 Lake jobs) and all ten
+    named axiom checks passed on 1 January 2027. On 2 January 2027 UTC the independent
+    all-ten-target clean-source official Paranoid Comparator passed in standard Linux
+    x86_64 Bubblewrap isolation; all six kernels accepted. Only documentation and manifest
+    entries for documentation were refreshed after that run. The nine-target v2.0 predecessor
+    passed its independent official Comparator on 29 December 2026. The zero sorry count
+    refers to the proof-bearing solution; the ten deliberate placeholders in Challenge are
+    comparator inputs.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -160,7 +188,9 @@ automation:
   methods:
     - method: agent
       models:
+        - "Claude Opus 5.5 (Anthropic)"
         - "Claude Opus 5.6 (Anthropic)"
+        - "Astra 6.2 (OpenAI)"
         - "Astra 6.3 (OpenAI)"
         - "Sol 6.2 (OpenAI)"
       framework: "a multi-agent discovery system developed by the author"
@@ -168,12 +198,12 @@ automation:
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
-        hardware: "cloud containers and one desktop computer"
+        hardware: "cloud containers and desktop computers"
       prompting_notes: "n/a"
   spend_usd: "not tracked"
   notes: >-
     The written proof and its Lean formalization were generated entirely by AI models. The author
-    set the goal and the standard of proof, directed the work, and decided which results are claimed.
+    chose the research questions and standard of proof, directed the work, and edited and assessed the manuscript.
 
 fidelity:
   divergences: >-
@@ -189,8 +219,14 @@ review:
   notes: >-
     AI models compared the statement scopes with the text and reviewed the proof sources.
     The final focused independent review of the written proof passed. The independent
-    clean-source build and official Paranoid Comparator also passed all nine targets. Research
-    manuscripts are being prepared for peer review.
+    clean-source official Paranoid Comparator passed all ten v2.1 targets on 2 January 2027 UTC
+    and all six kernels accepted. A separate independent review passed the new weak-Laplacian
+    and regular-density definitions and the standalone positive-regular-density theorem against
+    Theorem 2 of the integer preprint, without changes. The author personally reviewed the four
+    previously archived integer Challenge statements and definitions and, on 1 January 2027,
+    confirmed the two new definitions and additional integer target faithfully express the
+    physical model and the claims of the preprint. This is statement correspondence, not
+    personal checking of every proof step.
 
 alignment:
   namespace: "MolecularGround"
@@ -210,6 +246,11 @@ alignment:
     - source: "STATEMENT.md, statement 4, representation of the density"
       lean: "MolecularGround.ground_density_representation"
       module: "MolecularGround.MainTheorems"
+      status: "proved"
+
+    - source: "STATEMENT.md, Positive regular densities; Theorem 2 of the integer preprint (https://hexagonmath.org/2701.01021v1)"
+      lean: "MolecularGround.positive_regular_density_representation"
+      module: "MolecularGround.PositiveRegularDensityRepresentation"
       status: "proved"
 
     - source: "STATEMENT.md, electron numbers specified by their mean, attainment"

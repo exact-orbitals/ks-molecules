@@ -1,6 +1,6 @@
 # Scope: each claim and its Lean statement
 
-This note pairs the claims of [STATEMENT.md](STATEMENT.md) with the Lean theorems that prove them, and says what is not claimed. The four integer proofs are in [`lean/MolecularGround/MainTheorems.lean`](lean/MolecularGround/MainTheorems.lean). [`lean/Solution.lean`](lean/Solution.lean) is the Comparator solution module: it supplies all nine theorems, including the two imported from [`ExpandedMeanSolution.lean`](lean/MolecularGround/Fractional/ExpandedMeanSolution.lean). Their definitions are in [`lean/MolecularGround/SevenDefinitions.lean`](lean/MolecularGround/SevenDefinitions.lean). [`lean/Challenge.lean`](lean/Challenge.lean) has the same definitions and statements in one file that imports only Mathlib.
+This note pairs the claims of [STATEMENT.md](STATEMENT.md) with the Lean theorems that prove them, and says what is not claimed. The four strictly bound proofs are in [`lean/MolecularGround/MainTheorems.lean`](lean/MolecularGround/MainTheorems.lean). [`lean/Solution.lean`](lean/Solution.lean) is the Comparator solution module: it supplies all ten theorems, including the two imported from [`ExpandedMeanSolution.lean`](lean/MolecularGround/Fractional/ExpandedMeanSolution.lean). Their shared definitions are in [`lean/MolecularGround/SevenDefinitions.lean`](lean/MolecularGround/SevenDefinitions.lean); the weak Laplacian and positive regular density predicates are in [`lean/MolecularGround/Statements/Density.lean`](lean/MolecularGround/Statements/Density.lean). [`lean/Challenge.lean`](lean/Challenge.lean) has the same definitions and statements in one file that imports only Mathlib.
 
 | Statement | Lean theorem |
 | --- | --- |
@@ -45,7 +45,11 @@ Each theorem takes a molecule `mol : Molecule`, a number `n : ℕ` and the hypot
 
 A potential represents a function if and only if it represents every function that is equal to it almost everywhere, so (b) and (d) are statements about $`\rho`$ itself.
 
-## What is not claimed by the four integer-sector statements
+## Theorem 2 of the integer preprint: positive regular density
+
+The separate target [`MolecularGround.positive_regular_density_representation`](lean/MolecularGround/PositiveRegularDensityRepresentation.lean) takes `mol : Molecule`, `N : ℕ`, `1 ≤ N`, `ρ : R3 → ℝ`, `IsRegularDensity mol N ρ` and `∀ x, 0 < ρ x`. The regularity predicate includes integrability and mass $`N`$, local Lipschitz continuity, the weak H¹ gradient of the square root, a locally integrable distributional Laplacian whose sum with $`4V\rho`$ is locally essentially bounded, and smoothness off the nuclei. The conclusion is `InClosableClass ℂ v`, `Represents ℂ N v ρ`, local boundedness of $`v+V`$, smoothness away from nuclei and uniqueness up to a constant. No interacting ground-state or binding assumption is present. The proof of statement 4 now invokes this same theorem directly. See [Integer preprint, Theorem 2](https://hexagonmath.org/2701.01021v1).
+
+## What is not claimed by the four strictly bound integer-sector statements
 
 - The theorems assume strict binding. Nothing is claimed about which molecules are strictly bound, or about ground states at the ionization threshold.
 - The nuclei are fixed. Nothing is claimed about moving nuclei, excited states or positive temperature.

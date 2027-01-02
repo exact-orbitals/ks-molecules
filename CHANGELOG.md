@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.1
+
+- Add the separately stated positive-regular-density representation theorem (Theorem 2 of the integer preprint), with no interacting ground-state or binding hypothesis.
+- The main strictly bound theorem calls the same theorem, removing duplicated assembly.
+- Retain the nine v2.0 targets, including all five fractional targets. Challenge now contains ten targets with only Mathlib imports.
+- Link the integer preprint at https://hexagonmath.org/2701.01021v1.
+- Integrated native Challenge and Solution build (21,593 Lake jobs) and all ten named standard-axiom audits passed. Independent clean-source Paranoid Comparator subsequently matched all ten targets and all six kernels accepted (2 January 2027 UTC). See [VERIFICATION.md](VERIFICATION.md).
+
 ## v2.0
 
 Extends the original molecular Kohn–Sham representability theorem to prescribed positive mean electron numbers, while retaining all four fixed-integer results.

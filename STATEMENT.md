@@ -16,13 +16,13 @@ A wave function has one component for each choice of the $`N`$ spins, is antisym
 ```math
 q_v(f)=\tfrac12\int|\nabla f|^2+\int v\,|f|^2
 ```
-on smooth functions with compact support is bounded below and closable in $`L^2(\mathbb R^3)`$. The closure of this form belongs to a self-adjoint operator $`H_v=-\frac12\Delta+v`$.
+on smooth functions with compact support is bounded below and closable in $`L^2(\mathbb R^3)`$. The integer preprint denotes this same class by $`\mathcal C`$; here we retain $`\mathcal C_2`$ to distinguish it from the narrower classes below. The closure of this form defines a self-adjoint operator $`H_v=-\frac12\Delta+v`$.
 
 **Noninteracting electrons.** A *density matrix* of $`N`$ electrons is $`\gamma=\sum_in_i|\varphi_i\rangle\langle\varphi_i|`$ with orthonormal complex orbitals $`\varphi_i`$ and occupations $`0\le n_i\le2`$ of sum $`N`$. It has the density $`\sum_in_i|\varphi_i|^2`$, the kinetic energy $`\frac12\sum_in_i\int|\nabla\varphi_i|^2`$, and the energy $`\operatorname{Tr}H_v\gamma=\sum_in_iq_v(\varphi_i)`$ with the closed form. The energy is infinite if an orbital with $`n_i\ne0`$ is not in the domain of the closed form, or if the sum diverges.
 
 A potential $`v\in\mathcal C_2`$ *represents* $`\rho`$ if some density matrix has the least energy $`\operatorname{Tr}H_v\gamma`$ of all density matrices of $`N`$ electrons, the density $`\rho`$, and finite kinetic energy.
 
-## The four statements
+## The four strictly bound statements
 
 Let $`E_N<E_{N-1}`$.
 
@@ -39,9 +39,15 @@ In the language of density functional theory, statement 4 says that the ground-s
 
 [SCOPE.md](SCOPE.md) sets each statement beside its Lean theorem and says what is not claimed.
 
+## Positive regular densities (Theorem 2 of the integer preprint)
+
+For a fixed finite nuclear configuration and integer $`N\ge 1`$, let $`\rho`$ be everywhere positive, integrable of mass $`N`$, locally Lipschitz, smooth away from the nuclei, with $`\sqrt{\rho}\in H^1`$. Assume its distributional Laplacian is represented by a locally integrable function $`g`$ such that $`g+4V\rho`$ is locally essentially bounded. Then some $`v\in\mathcal C_2`$ represents $`\rho`$ at trace $`N`$, the function $`v+V`$ is locally essentially bounded, $`v`$ is smooth away from the nuclei, and every other representing potential in the class equals $`v`$ plus a constant almost everywhere. This statement has no interacting ground-state or strict binding hypothesis. It is the potential-construction half of statement 4.
+
+See [the preprint, Theorem 2](https://hexagonmath.org/2701.01021v1).
+
 ## Electron numbers specified by their mean
 
-The preceding four statements continue to apply to a fixed integer sector. The five statements below concern a different variational problem: the mean electron number is fixed, and the individual states in an ensemble may occupy different numbers of electrons.
+The four strictly bound statements continue to apply to a fixed integer sector. The five statements below concern a different variational problem: the mean electron number is fixed, and the individual states in an ensemble may occupy different numbers of electrons.
 
 Let $`Z=\sum_a Z_a`$ be the total nuclear charge and let $`N`$ now be a positive real number. Statements 1–2 concern $`N\le Z`$; statements 4–5 give the more general division according to strict binding. A normal fermionic Fock ensemble is a countable mixture of normalized vectors in the direct sum of the antisymmetric integer number spaces, including the vacuum. Its block weight $`p_n`$ is the probability of finding $`n`$ electrons, and its mean is $`\sum_n n p_n=N`$. If it has a spin-summed density, that density integrates to $`N`$. Its interacting energy is the trace of the number-sector Coulomb forms; the definition uses a common nonnegative form shift per electron to treat infinite energies without subtracting infinities.
 
